@@ -1,0 +1,40 @@
+<ion-app>
+  <ion-split-pane contentId="main-content">
+    <ion-menu contentId="main-content" type="overlay">
+      <ion-header class="ion-no-border">
+        <ion-toolbar color="primary">
+          <ion-title>LavaYa</ion-title>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="lavaya-page">
+        <!-- Encabezado del menú: logo + nombre -->
+        <div class="lavaya-hero-blue" style="display: flex; align-items: center; gap: 14px;">
+          <img src="assets/logo.svg" alt="Logo de LavaYa" width="56" height="56" style="border-radius: 14px; flex-shrink: 0;" />
+          <div>
+            <h2 style="margin: 0; font-size: 1.25rem; font-weight: 800;">LavaYa</h2>
+            <p style="margin: 4px 0 0; opacity: 0.9; font-size: 0.9rem;">Tu lavandería en La Vega</p>
+          </div>
+        </div>
+
+        <ion-list lines="none" style="background: transparent; padding-top: 8px;">
+          @for (item of menuItems; track item.url) {
+            <ion-menu-toggle [autoHide]="false">
+              <ion-item button detail="false" [routerLink]="item.url" routerDirection="root">
+                <ion-icon slot="start" [name]="item.icon" color="primary"></ion-icon>
+                <ion-label>{{ item.title }}</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
+
+          <ion-item button detail="false" (click)="abrirWhatsApp()">
+            <ion-icon slot="start" name="logo-whatsapp" color="success"></ion-icon>
+            <ion-label>Ayuda por WhatsApp</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>

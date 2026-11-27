@@ -1,0 +1,138 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Mi pedido</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="lavaya-page">
+  <div class="lavaya-hero-blue">
+    <h1 style="margin: 0; font-size: 1.4rem; font-weight: 800;">Resumen de tu pedido</h1>
+    <p style="margin: 6px 0 0; opacity: 0.92;">
+      Desliza una fila a la izquierda para eliminarla o a la derecha para sumar una unidad.
+    </p>
+  </div>
+
+  <div style="padding: 16px;">
+    @if (pedido.items.length === 0) {
+      <ion-card class="lavaya-card">
+        <ion-card-content style="text-align: center; padding: 24px;">
+          <p style="margin: 0 0 12px; color: var(--lavaya-text-muted);">Tu pedido está vacío por ahora.</p>
+          <ion-button class="lavaya-btn-magenta" (click)="irAServicios()">Explorar servicios</ion-button>
+        </ion-card-content>
+      </ion-card>
+    } @else {
+      <ion-list lines="none" style="background: transparent; padding: 0;">
+        @for (item of pedido.items; track item.id) {
+          <ion-item-sliding #sliding class="lavaya-sliding">
+            <!-- Derecha: sumar una unidad -->
+            <ion-item-options side="start">
+              <ion-item-option color="success" (click)="sumarUnidad(item, sliding)">
+                <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+              </ion-item-option>
+            </ion-item-options>
+
+            <ion-item class="lavaya-item-card">
+              <div style="width: 100%; padding: 10px 0;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong style="font-size: 1rem; color: var(--lavaya-text-dark);">{{ item.nombre }}</strong>
+                  <span style="font-weight: 800; color: #1665eb;">RD$ {{ item.precio * item.cantidad }}</span>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                  <small style="color: var(--lavaya-text-muted);">RD$ {{ item.precio }} / {{ item.unidad }}</small>
+
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <ion-button size="small" fill="outline" (click)="cambiarCantidad(item, -1)">
+                      <ion-icon slot="icon-only" name="remove-outline"></ion-icon>
+                    </ion-button>
+                    <span style="min-width: 24px; text-align: center; font-weight: 700; color: var(--lavaya-text-dark);">
+                      {{ item.cantidad }}
+                    </span>
+                    <ion-button size="small" fill="outline" (click)="cambiarCantidad(item, 1)">
+                      <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+                    </ion-button>
+                  </div>
+                </div>
+              </div>
+            </ion-item>
+
+            <!-- Izquierda: eliminar (hasta el final = se elimina solo) -->
+            <ion-item-options side="end" (ionSwipe)="eliminar(item)">
+              <ion-item-option color="danger" [expandable]="true" (click)="eliminar(item)">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+              </ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        }
+      </ion-list>
+
+      <ion-card class="lavaya-card">
+        <ion-card-content>
+          <h2 style="margin: 0 0 12px; font-size: 1.05rem; color: var(--lavaya-text-dark);">
+            ¿Cómo entregamos tu ropa?
+          </h2>
+
+          <ion-segment [value]="pedido.entrega" (ionChange)="cambiarEntrega($event)">
+            <ion-segment-button value="tienda">
+              <ion-label>La llevo a la tienda</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="domicilio">
+              <ion-label>Pasan por mi casa</ion-label>
+            </ion-segment-button>
+          </ion-segment>
+
+          <ion-textarea
+            style="margin-top: 14px;"
+            label="Notas para la lavandería"
+            labelPlacement="floating"
+            fill="outline"
+            placeholder="Ej: separar la ropa blanca, no usar suavizante..."
+            [rows]="3"
+            [value]="pedido.notas"
+            (ionInput)="cambiarNotas($event)"
+          ></ion-textarea>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="lavaya-card">
+        <ion-card-content>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span style="color: var(--lavaya-text-muted); font-weight: 600;">Subtotal</span>
+            <strong style="color: var(--lavaya-text-dark);">RD$ {{ pedido.subtotal }}</strong>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span style="color: var(--lavaya-text-muted); font-weight: 600;">Delivery</span>
+            <strong style="color: var(--lavaya-text-dark);">
+              @if (pedido.entrega === 'tienda') {
+                Sin costo
+              } @else if (pedido.delivery === 0) {
+                Gratis
+              } @else {
+                RD$ {{ pedido.delivery }}
+              }
+            </strong>
+          </div>
+
+          @if (pedido.entrega === 'domicilio' && faltaParaEnvioGratis > 0) {
+            <p style="margin: 0 0 8px; font-size: 0.8rem; color: var(--lavaya-text-muted);">
+              Agrega RD$ {{ faltaParaEnvioGratis }} más y el delivery es gratis.
+            </p>
+          }
+
+          <div style="display: flex; justify-content: space-between; margin: 12px 0;">
+            <span style="color: var(--lavaya-text-muted); font-weight: 600;">Total</span>
+            <strong style="font-size: 1.2rem; color: var(--lavaya-text-dark);">RD$ {{ pedido.total }}</strong>
+          </div>
+
+          <ion-button expand="block" class="lavaya-btn-magenta" (click)="irAPago()">
+            Continuar al pago
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    }
+  </div>
+</ion-content>

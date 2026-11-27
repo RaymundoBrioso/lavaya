@@ -1,0 +1,133 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Mi cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="lavaya-page">
+  <div class="lavaya-hero-blue">
+    <h1 style="margin: 0; font-size: 1.4rem; font-weight: 800;">{{ usuario.nombre }}</h1>
+    <p style="margin: 6px 0 0; opacity: 0.92;">{{ usuario.correo }} • {{ usuario.sector }}</p>
+  </div>
+
+  <div style="padding: 16px;">
+    <!-- Seguimiento paso a paso -->
+    <ion-card class="lavaya-card">
+      <ion-card-content>
+        <h2 style="margin: 0 0 8px; font-size: 1.05rem; color: var(--lavaya-text-dark);">
+          Estado de tu pedido #{{ pedido.codigo }}
+        </h2>
+        <ion-list lines="none" style="background: transparent; padding: 0;">
+          @for (paso of pasos; track paso.titulo; let i = $index) {
+            <ion-item style="--background: transparent; --padding-start: 0;">
+              <ion-icon
+                slot="start"
+                [name]="i < pasoActual ? 'checkmark-circle' : i === pasoActual ? 'radio-button-on' : 'ellipse-outline'"
+                [color]="i < pasoActual ? 'success' : i === pasoActual ? 'primary' : 'medium'"
+              ></ion-icon>
+              <ion-label>
+                <h3 style="font-weight: 700; color: var(--lavaya-text-dark);">{{ paso.titulo }}</h3>
+                <p style="color: var(--lavaya-text-muted);">{{ paso.detalle }}</p>
+              </ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Historial: deslizar para archivar -->
+    <ion-card class="lavaya-card">
+      <ion-card-content>
+        <h2 style="margin: 0 0 4px; font-size: 1.05rem; color: var(--lavaya-text-dark);">Historial de pedidos</h2>
+        <p style="margin: 0 0 8px; font-size: 0.8rem; color: var(--lavaya-text-muted);">
+          Desliza un pedido a la izquierda para archivarlo.
+        </p>
+
+        @if (historial.length === 0) {
+          <p style="margin: 8px 0; color: var(--lavaya-text-muted);">No tienes pedidos en el historial.</p>
+          <ion-button size="small" fill="outline" (click)="restaurarHistorial()">Restaurar historial</ion-button>
+        } @else {
+          <ion-list lines="full" style="background: transparent; padding: 0;">
+            @for (p of historial; track p.codigo) {
+              <ion-item-sliding #sliding>
+                <ion-item style="--background: transparent; --padding-start: 0;">
+                  <ion-label>
+                    <h3 style="font-weight: 700; color: var(--lavaya-text-dark);">#{{ p.codigo }} • RD$ {{ p.monto }}</h3>
+                    <p style="color: var(--lavaya-text-muted);">{{ p.detalle }}</p>
+                  </ion-label>
+                </ion-item>
+                <ion-item-options side="end">
+                  <ion-item-option color="warning" (click)="archivar(p, sliding)">
+                    <ion-icon slot="top" name="archive-outline"></ion-icon>
+                    Archivar
+                  </ion-item-option>
+                </ion-item-options>
+              </ion-item-sliding>
+            }
+          </ion-list>
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Datos de entrega -->
+    <ion-card class="lavaya-card">
+      <ion-card-content>
+        <h2 style="margin: 0 0 12px; font-size: 1.05rem; color: var(--lavaya-text-dark);">
+          Dirección de recogida y entrega
+        </h2>
+
+        <ion-item fill="outline" style="margin-bottom: 12px; border-radius: 12px;">
+          <ion-input label="Dirección" labelPlacement="floating" [(ngModel)]="usuario.direccion"></ion-input>
+        </ion-item>
+
+        <ion-item fill="outline" style="margin-bottom: 12px; border-radius: 12px;">
+          <ion-input label="Teléfono" labelPlacement="floating" [(ngModel)]="usuario.telefono"></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" class="lavaya-btn-magenta" (click)="guardarCambios()">Guardar datos</ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Preferencias -->
+    <ion-card class="lavaya-card">
+      <ion-card-content>
+        <h2 style="margin: 0 0 8px; font-size: 1.05rem; color: var(--lavaya-text-dark);">Preferencias</h2>
+
+        <ion-list lines="none" style="background: transparent; padding: 0;">
+          <ion-item style="--background: transparent; --padding-start: 0;">
+            <ion-toggle [(ngModel)]="preferencias.suavizanteFloral">Suavizante aromático</ion-toggle>
+          </ion-item>
+          <ion-item style="--background: transparent; --padding-start: 0;">
+            <ion-toggle [(ngModel)]="preferencias.notificacionesEstado">Alertas por estado del pedido</ion-toggle>
+          </ion-item>
+          <ion-item style="--background: transparent; --padding-start: 0;">
+            <ion-toggle [(ngModel)]="preferencias.ubicacion">Usar mi ubicación para la recogida</ion-toggle>
+          </ion-item>
+          <ion-item style="--background: transparent; --padding-start: 0;">
+            <ion-toggle [(ngModel)]="preferencias.modoOscuro" (ngModelChange)="aplicarModoOscuro($event)">
+              Modo oscuro
+            </ion-toggle>
+          </ion-item>
+          <ion-item style="--background: transparent; --padding-start: 0;">
+            <ion-select
+              label="Idioma"
+              interface="popover"
+              [value]="preferencias.idioma"
+              (ionChange)="cambiarIdioma($event)"
+            >
+              <ion-select-option value="es">Español</ion-select-option>
+              <ion-select-option value="en">English</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-list>
+
+        <ion-button expand="block" fill="outline" color="primary" style="margin-top: 12px;" (click)="cerrarSesion()">
+          Ir a inicio de sesión
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

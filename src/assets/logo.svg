@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Logo de LavaYa">
+  <rect width="128" height="128" rx="28" fill="#1665eb"/>
+  <path d="M64 22 C64 22 34 58 34 80 a30 30 0 0 0 60 0 C94 58 64 22 64 22 Z" fill="#ffffff"/>
+  <path d="M48 82 a16 16 0 0 0 16 16" fill="none" stroke="#1665eb" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="98" cy="34" r="9" fill="#db1d79"/>
+  <circle cx="26" cy="100" r="6" fill="#ffd426"/>
+  <circle cx="104" cy="96" r="4" fill="#ffffff" fill-opacity="0.7"/>
+</svg>

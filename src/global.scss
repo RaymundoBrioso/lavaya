@@ -1,0 +1,127 @@
+/* Estilos base de Ionic (deben ir primero) */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "@ionic/angular/css/display.css";
+
+/* Modo oscuro activado con la clase .ion-palette-dark (toggle en Mi cuenta) */
+@import "@ionic/angular/css/palettes/dark.class.css";
+
+:root {
+  --ion-color-primary: #1665eb;
+  --ion-color-primary-rgb: 22, 101, 235;
+  --ion-color-primary-contrast: #ffffff;
+
+  --ion-color-secondary: #db1d79;
+  --ion-color-secondary-rgb: 219, 29, 121;
+  --ion-color-secondary-contrast: #ffffff;
+
+  --ion-color-warning: #ffd426;
+  --ion-color-warning-rgb: 255, 212, 38;
+  --ion-color-warning-contrast: #10203a;
+
+  --lavaya-bg-soft: #eef4fc;
+  --lavaya-card-bg: #ffffff;
+  --lavaya-text-dark: #10203a;
+  --lavaya-text-muted: #5f6e86;
+}
+
+:root.ion-palette-dark {
+  --lavaya-bg-soft: #0e1830;
+  --lavaya-card-bg: #16233f;
+  --lavaya-text-dark: #eef4fc;
+  --lavaya-text-muted: #a7b6d0;
+}
+
+.lavaya-page {
+  --background: var(--lavaya-bg-soft);
+}
+
+.lavaya-hero-blue {
+  background: #1665eb;
+  color: #ffffff;
+  padding: 20px 18px 26px;
+  border-bottom-left-radius: 26px;
+  border-bottom-right-radius: 26px;
+}
+
+.lavaya-card {
+  background: var(--lavaya-card-bg);
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(16, 32, 58, 0.06);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.lavaya-btn-magenta {
+  --background: #db1d79;
+  --background-hover: #c21669;
+  --color: #ffffff;
+  --border-radius: 14px;
+  font-weight: 700;
+}
+
+.lavaya-promo-yellow {
+  background: #ffd426;
+  color: #10203a;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-weight: 600;
+}
+
+/* ---- ion-card con el estilo LavaYa ---- */
+ion-card.lavaya-card {
+  --background: var(--lavaya-card-bg);
+  padding: 0;
+  margin: 0 0 14px;
+}
+
+ion-card.lavaya-card > ion-card-content {
+  padding: 14px;
+  font-size: 0.95rem;
+  color: var(--lavaya-text-dark);
+}
+
+ion-card.lavaya-promo-card {
+  --background: #ffd426;
+  margin: 0 0 14px;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(16, 32, 58, 0.06);
+}
+
+ion-card.lavaya-promo-card > ion-card-content {
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #10203a;
+}
+
+/* Contenedor de la imagen con zoom (pellizco) */
+.promo-zoom-box {
+  overflow: hidden;
+}
+
+.promo-zoom-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Filas deslizables de Mi pedido ---- */
+ion-item-sliding.lavaya-sliding {
+  margin-bottom: 12px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+ion-item.lavaya-item-card {
+  --background: var(--lavaya-card-bg);
+  --padding-start: 14px;
+  --padding-end: 14px;
+}

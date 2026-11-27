@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="Promoción: recogida y entrega gratis desde RD$ 800">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1665eb"/>
+      <stop offset="1" stop-color="#0d3f9e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#fondo)"/>
+  <circle cx="690" cy="70" r="90" fill="#ffffff" fill-opacity="0.10"/>
+  <circle cx="740" cy="330" r="60" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="90" cy="360" r="40" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="610" cy="250" r="22" fill="#ffd426"/>
+  <circle cx="660" cy="300" r="12" fill="#db1d79"/>
+  <!-- camisa -->
+  <path d="M520 130 l50 -30 q30 28 60 0 l50 30 l-26 56 l-26 -12 v126 h-80 v-126 l-26 12 z" fill="#ffffff"/>
+  <path d="M570 100 q30 28 60 0" fill="none" stroke="#1665eb" stroke-width="6"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#ffffff">
+    <text x="48" y="110" font-size="22" font-weight="700" fill="#ffd426">PROMO DE LA SEMANA</text>
+    <text x="48" y="170" font-size="48" font-weight="800">Recogida y</text>
+    <text x="48" y="226" font-size="48" font-weight="800">entrega gratis</text>
+    <text x="48" y="274" font-size="26">en pedidos desde RD$ 800</text>
+    <text x="48" y="352" font-size="15" fill-opacity="0.85">Válido toda la semana en La Vega · Lavado y doblado,</text>
+    <text x="48" y="374" font-size="15" fill-opacity="0.85">lavado en seco y planchado exprés · LavaYa</text>
+  </g>
+</svg>

@@ -1,0 +1,90 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Servicios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="lavaya-page">
+  <ion-refresher slot="fixed" (ionRefresh)="refrescarServicios($event)">
+    <ion-refresher-content
+      pullingText="Desliza para actualizar"
+      refreshingSpinner="circles"
+      refreshingText="Actualizando servicios..."
+    ></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="lavaya-hero-blue">
+    <h1 style="margin: 0; font-size: 1.4rem; font-weight: 800;">¿Qué lavamos hoy?</h1>
+    <p style="margin: 6px 0 0; opacity: 0.92;">
+      Toca para agregar o mantén presionado un servicio para ver opciones.
+    </p>
+    <p style="margin: 8px 0 0; opacity: 0.8; font-size: 0.8rem;">
+      Última actualización: {{ ultimaActualizacion }}
+    </p>
+  </div>
+
+  <div style="padding: 16px; padding-bottom: 96px;">
+    <!-- Promoción: la imagen se amplía con el gesto de pellizco -->
+    <ion-card class="lavaya-promo-card">
+      <div class="promo-zoom-box">
+        <img appPinchZoom src="assets/promo.svg" alt="Promoción de la semana en LavaYa" />
+      </div>
+      <ion-card-content>
+        Promo activa: Recogida y entrega gratis en pedidos desde RD$ 800.
+        <div style="font-size: 0.78rem; font-weight: 500; margin-top: 4px;">
+          Pellizca la imagen para ampliarla · doble toque para restablecer
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    @for (srv of servicios; track srv.id) {
+      <ion-card class="lavaya-card" appLongPress (appLongPress)="abrirOpciones(srv)">
+        <ion-card-content>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+            <div>
+              <h2 style="margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--lavaya-text-dark);">
+                {{ srv.nombre }}
+                @if (pedido.esFavorito(srv.id)) {
+                  <ion-icon name="heart" color="secondary" style="vertical-align: middle;"></ion-icon>
+                }
+              </h2>
+              <p style="margin: 4px 0 8px; font-size: 0.88rem; color: var(--lavaya-text-muted);">
+                {{ srv.descripcion }}
+              </p>
+              <span style="font-weight: 800; color: #1665eb; font-size: 1rem;">
+                RD$ {{ srv.precio }}
+                <small style="font-weight: 500; color: var(--lavaya-text-muted);">/ {{ srv.unidad }}</small>
+              </span>
+            </div>
+
+            <ion-button size="small" class="lavaya-btn-magenta" (click)="agregarServicio(srv)">
+              <ion-icon slot="start" name="add-outline"></ion-icon>
+              Agregar
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    }
+  </div>
+
+  <!-- Botón flotante con 3 accesos rápidos -->
+  <ion-fab #fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button color="secondary" aria-label="Accesos rápidos">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button color="primary" aria-label="Ir a Mi pedido" (click)="fab.close(); irAMiPedido()">
+        <ion-icon name="cart-outline"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button color="primary" aria-label="Llamar a la tienda" (click)="fab.close(); llamarTienda()">
+        <ion-icon name="call-outline"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button color="success" aria-label="Escribir por WhatsApp" (click)="fab.close(); abrirWhatsApp()">
+        <ion-icon name="logo-whatsapp"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+</ion-content>
