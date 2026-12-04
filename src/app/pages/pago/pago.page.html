@@ -14,6 +14,15 @@
   </div>
 
   <div style="padding: 16px;">
+    @if (!red.estado().connected) {
+      <ion-card class="lavaya-card" style="border: 1px solid #e53935;">
+        <ion-card-content style="display: flex; gap: 10px; align-items: center; color: #c62828; font-weight: 600;">
+          <ion-icon name="cloud-offline-outline" style="font-size: 1.6rem; flex-shrink: 0;"></ion-icon>
+          <span>Estás sin conexión, tus datos se guardarán localmente.</span>
+        </ion-card-content>
+      </ion-card>
+    }
+
     <ion-card class="lavaya-card">
       <ion-card-content>
         <span style="font-size: 0.8rem; font-weight: 700; color: #1665eb; text-transform: uppercase;">
@@ -54,8 +63,8 @@
             Volver a Mi pedido
           </ion-button>
         } @else {
-          <ion-button expand="block" class="lavaya-btn-magenta" style="margin-top: 14px;" (click)="confirmarPago()">
-            Pagar ahora
+          <ion-button expand="block" class="lavaya-btn-magenta" style="margin-top: 14px;" [disabled]="confirmando" (click)="confirmarPago()">
+            {{ red.estado().connected ? 'Pagar ahora' : 'Guardar pedido sin conexión' }}
           </ion-button>
         }
       </ion-card-content>

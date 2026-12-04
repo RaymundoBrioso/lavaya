@@ -26,6 +26,8 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { archiveOutline, checkmarkCircle, ellipseOutline, radioButtonOn } from 'ionicons/icons';
+import { NetworkService } from '../../services/network.service';
+import { OfflineSyncService } from '../../services/offline-sync.service';
 import { PedidoService } from '../../services/pedido.service';
 
 interface PasoSeguimiento {
@@ -99,7 +101,9 @@ export class MiCuentaPage {
   constructor(
     private router: Router,
     private toastCtrl: ToastController,
-    public pedido: PedidoService
+    public pedido: PedidoService,
+    public red: NetworkService,
+    public sync: OfflineSyncService
   ) {
     addIcons({ archiveOutline, checkmarkCircle, ellipseOutline, radioButtonOn });
   }
@@ -131,6 +135,18 @@ export class MiCuentaPage {
     this.preferencias.idioma = event.detail.value as string;
     const nombre = this.preferencias.idioma === 'es' ? 'Español' : 'English';
     await this.mostrarToast(`Idioma preferido: ${nombre}`, 'primary');
+  }
+
+  // Sincronización manual (la automática ocurre sola al volver la conexión)
+  async sincronizarAhora() {
+    await this.mostrarToast(
+      `Red: ${this.red.conectado} | Pendientes: ${this.sync.pendientes().length}`,
+      'primary'
+    );
+    if (!this.red.conectado) {
+      return;
+    }
+    await this.sync.sincronizar();
   }
 
   async guardarCambios() {

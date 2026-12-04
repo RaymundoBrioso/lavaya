@@ -8,6 +8,7 @@ import {
   IonCardContent,
   IonContent,
   IonHeader,
+  IonIcon,
   IonItem,
   IonList,
   IonMenuButton,
@@ -15,8 +16,12 @@ import {
   IonRadioGroup,
   IonTitle,
   IonToolbar,
-  ToastController,
 } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { cloudOfflineOutline } from 'ionicons/icons';
+import { AvisoService } from '../../services/aviso.service';
+import { NetworkService } from '../../services/network.service';
+import { OfflineSyncService } from '../../services/offline-sync.service';
 import { PedidoService } from '../../services/pedido.service';
 
 @Component({
@@ -36,6 +41,7 @@ import { PedidoService } from '../../services/pedido.service';
     IonCardContent,
     IonList,
     IonButton,
+    IonIcon,
     IonItem,
     IonRadioGroup,
     IonRadio,
@@ -43,21 +49,57 @@ import { PedidoService } from '../../services/pedido.service';
 })
 export class PagoPage {
   metodoPago = 'tarjeta';
+  confirmando = false;
 
   constructor(
     private router: Router,
-    private toastCtrl: ToastController,
+    private aviso: AvisoService,
+    private sync: OfflineSyncService,
+    public red: NetworkService,
     public pedido: PedidoService
-  ) {}
+  ) {
+    addIcons({ cloudOfflineOutline });
+  }
 
+  /**
+   * Confirma el pedido. OfflineSyncService decide:
+   *  - con conexión  -> lo envía al servidor
+   *  - sin conexión  -> lo guarda en el dispositivo (@ionic/storage) y lo sincroniza al volver la red
+   */
   async confirmarPago() {
-    const toast = await this.toastCtrl.create({
-      message: `Pago registrado con "${this.metodoPago}". ¡Gracias por usar LavaYa!`,
-      duration: 2200,
-      color: 'primary',
-    });
-    await toast.present();
-    this.router.navigateByUrl('/mi-cuenta');
+    if (this.confirmando) return;
+    this.confirmando = true;
+
+    try {
+      const resultado = await this.sync.registrarPedido({
+        codigo: this.pedido.codigo,
+        items: this.pedido.items.map((i) => ({ ...i })),
+        entrega: this.pedido.entrega,
+        notas: this.pedido.notas,
+        metodoPago: this.metodoPago,
+        total: this.pedido.total,
+      });
+
+      if (resultado === 'enviado') {
+        await this.aviso.mostrar(
+          `Pago registrado con "${this.metodoPago}". ¡Gracias por usar LavaYa!`,
+          'primary',
+          2500
+        );
+      } else {
+        await this.aviso.mostrar(
+          'Estás sin conexión, tus datos se guardarán localmente. Los enviaremos cuando vuelva el internet.',
+          'warning',
+          4500,
+          'cloud-offline-outline'
+        );
+      }
+
+      this.pedido.reiniciar();
+      this.router.navigateByUrl('/mi-cuenta');
+    } finally {
+      this.confirmando = false;
+    }
   }
 
   irAMiPedido() {

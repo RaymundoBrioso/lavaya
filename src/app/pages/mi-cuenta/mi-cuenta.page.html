@@ -14,6 +14,56 @@
   </div>
 
   <div style="padding: 16px;">
+    <!-- Conexión y sincronización (modo offline) -->
+    <ion-card class="lavaya-card">
+      <ion-card-content>
+        <h2 style="margin: 0 0 8px; font-size: 1.05rem; color: var(--lavaya-text-dark);">
+          Conexión y sincronización
+        </h2>
+        <p style="margin: 0 0 6px; color: var(--lavaya-text-muted);">
+          Estado:
+          <strong [style.color]="red.estado().connected ? '#2e7d32' : '#c62828'">
+            {{ red.estado().connected ? 'En línea' : 'Sin conexión' }}
+          </strong>
+          @if (red.estado().connected) {
+            <span> · {{ red.estado().connectionType }}</span>
+          }
+        </p>
+        <p style="margin: 0 0 8px; color: var(--lavaya-text-muted);">
+          Pedidos pendientes de enviar: <strong>{{ sync.pendientes().length }}</strong>
+        </p>
+
+        @if (sync.pendientes().length > 0) {
+          <ion-list lines="full" style="background: transparent; padding: 0;">
+            @for (p of sync.pendientes(); track p.id) {
+              <ion-item style="--background: transparent; --padding-start: 0;">
+                <ion-label>
+                  <h3 style="font-weight: 700; color: var(--lavaya-text-dark);">#{{ p.codigo }} • RD$ {{ p.total }}</h3>
+                  <p style="color: var(--lavaya-text-muted);">Guardado en este dispositivo, esperando conexión</p>
+                </ion-label>
+              </ion-item>
+            }
+          </ion-list>
+        }
+
+        @if (sync.ultimaSincronizacion(); as ultima) {
+          <p style="margin: 8px 0 0; font-size: 0.8rem; color: var(--lavaya-text-muted);">
+            Última sincronización: {{ ultima.toLocaleTimeString('es-DO', { hour: '2-digit', minute: '2-digit' }) }}
+          </p>
+        }
+
+        <ion-button
+          expand="block"
+          fill="outline"
+          style="margin-top: 12px;"
+          [disabled]="sync.pendientes().length === 0 || sync.sincronizando()"
+          (click)="sincronizarAhora()"
+        >
+          Sincronizar ahora
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
     <!-- Seguimiento paso a paso -->
     <ion-card class="lavaya-card">
       <ion-card-content>

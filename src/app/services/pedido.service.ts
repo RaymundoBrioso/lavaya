@@ -24,7 +24,7 @@ export type TipoEntrega = 'tienda' | 'domicilio';
  */
 @Injectable({ providedIn: 'root' })
 export class PedidoService {
-  readonly codigo = 'LY-205';
+  private numeroPedido = 205;
   readonly umbralEnvioGratis = 800;
   readonly costoEnvio = 150;
 
@@ -36,6 +36,11 @@ export class PedidoService {
   notas = '';
 
   private favoritos = new Set<number>();
+
+  /** Código del pedido en curso (cambia cada vez que se confirma uno). */
+  get codigo(): string {
+    return `LY-${this.numeroPedido}`;
+  }
 
   get subtotal(): number {
     return this.items.reduce((acc, i) => acc + i.precio * i.cantidad, 0);
@@ -95,5 +100,12 @@ export class PedidoService {
     }
     this.favoritos.add(id);
     return true;
+  }
+
+  /** Se llama al confirmar el pedido: vacía el carrito y pasa al siguiente código. */
+  reiniciar(): void {
+    this.items = [];
+    this.notas = '';
+    this.numeroPedido += 1;
   }
 }
